@@ -1,27 +1,31 @@
 import java.util.Scanner;
-public class Main {
-    static long moveCount = 0;
 
-    static void moveDisks(int n, char from, char to, char helper) {
-        if (n == 0) {
+public class Main {
+
+    static long callCount = 0;
+
+    static void makeBinary(char[] word, int position) {
+        callCount++;
+        if (position == word.length) {
+            System.out.println(new String(word));
             return;
         }
+        word[position] = '0';
+        makeBinary(word, position + 1);
 
-        moveDisks(n - 1, from, helper, to);
-
-        System.out.println("disk " + n + ": " + from + " -> " + to);
-        moveCount++;
-
-        moveDisks(n - 1, helper, to, from);
+        word[position] = '1';
+        makeBinary(word, position + 1);
     }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int n = input.nextInt();
 
-        moveCount = 0;
-        moveDisks(n, 'A', 'C', 'B');
+        char[] word = new char[n];
+        callCount = 0;
 
-        System.out.println(moveCount);
+        makeBinary(word, 0);
+
+        System.out.println("Number of calls: " + callCount);
     }
 }
