@@ -1,13 +1,27 @@
+import java.util.Scanner;
 public class Main {
-    static void mystery(int n) {
+    static long moveCount = 0;
 
-        if (n <= 0) return;
-        System.out.println(n);
-        mystery(n - 2);
-        System.out.println(n);
+    static void moveDisks(int n, char from, char to, char helper) {
+        if (n == 0) {
+            return;
+        }
+
+        moveDisks(n - 1, from, helper, to);
+
+        System.out.println("disk " + n + ": " + from + " -> " + to);
+        moveCount++;
+
+        moveDisks(n - 1, helper, to, from);
     }
+
     public static void main(String[] args) {
-        int x = 1481;
-        mystery(x + 3);
+        Scanner input = new Scanner(System.in);
+        int n = input.nextInt();
+
+        moveCount = 0;
+        moveDisks(n, 'A', 'C', 'B');
+
+        System.out.println(moveCount);
     }
 }
